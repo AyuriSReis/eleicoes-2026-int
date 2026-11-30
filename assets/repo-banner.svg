@@ -1,26 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 172" width="100%">
   <defs>
-    <pattern id="rdots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#1A202C" />
+    <pattern id="rgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1C2330" />
     </pattern>
-    <linearGradient id="rglow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.14" />
-      <stop offset="60%" stop-color="#0A0C10" stop-opacity="0" />
-    </linearGradient>
   </defs>
+  <rect width="840" height="172" rx="12" fill="#0D1015" />
+  <rect width="840" height="172" rx="12" fill="url(#rgrid)" />
+  <rect x="0.75" y="0.75" width="838.5" height="170.5" rx="11.5" fill="none" stroke="#242C3A" stroke-width="1.5" />
+  <rect x="28" y="0" width="96" height="3" fill="#DC2626" />
 
-  <rect width="1200" height="210" rx="14" fill="#0A0C10" />
-  <rect width="1200" height="210" rx="14" fill="url(#rdots)" />
-  <rect width="1200" height="210" rx="14" fill="url(#rglow)" />
-  <rect x="0.75" y="0.75" width="1198.5" height="208.5" rx="13.5" fill="none" stroke="#1E2532" stroke-width="1.5" />
-  <path d="M 16 1.5 L 360 1.5" stroke="#DC2626" stroke-width="3" stroke-linecap="round" />
+  <text x="28" y="34" fill="#F87171" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Automação de apuração · 2º Turno</text>
+  <text x="812" y="34" fill="#64748B" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="end">Ayuri Reis</text>
 
-  <circle cx="54" cy="38" r="3.5" fill="#DC2626" />
-  <text x="66" y="42" fill="#F87171" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" letter-spacing="1.4">MOTOR CONCORRENTE DE APURAÇÃO • AUTOMAÇÃO EDITORIAL</text>
-  <text x="1152" y="42" fill="#5E6878" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="600" text-anchor="end" letter-spacing="1.2">AYURI REIS // PORTFOLIO</text>
+  <text x="28" y="72" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5">Apuração 2º Turno — Brasil e Exterior</text>
+  <text x="28" y="102" fill="#94A3B8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Coleta paralela dos 5.571 municípios e votação no exterior com atualização automática de planilhas.</text>
 
-  <text x="48" y="92" fill="#F3F4F6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.6">Motor 2º Turno — 5.571 Municípios &amp; Exterior<tspan fill="#DC2626" dx="3">_</tspan></text>
-  <text x="48" y="126" fill="#8B95A5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400">Coleta multithread (40 workers), 6 recortes analíticos automáticos e sincronização contínua Google Sheets &amp; Flourish.</text>
-
-  <rect x="48" y="152" width="78" height="26" rx="6" fill="#171C26" stroke="#2B3548" stroke-width="1" /><text x="87.0" y="169" fill="#D1D5DB" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="600" text-anchor="middle">FastAPI</text><rect x="136" y="152" width="148" height="26" rx="6" fill="#171C26" stroke="#2B3548" stroke-width="1" /><text x="210.0" y="169" fill="#D1D5DB" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="600" text-anchor="middle">ThreadPool (40x)</text><rect x="294" y="152" width="70" height="26" rx="6" fill="#171C26" stroke="#2B3548" stroke-width="1" /><text x="329.0" y="169" fill="#D1D5DB" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="600" text-anchor="middle">SQLite</text><rect x="374" y="152" width="156" height="26" rx="6" fill="#171C26" stroke="#2B3548" stroke-width="1" /><text x="452.0" y="169" fill="#D1D5DB" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="600" text-anchor="middle">Google Sheets API</text><rect x="540" y="152" width="86" height="26" rx="6" fill="#171C26" stroke="#2B3548" stroke-width="1" /><text x="583.0" y="169" fill="#D1D5DB" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="600" text-anchor="middle">TopoJSON</text><rect x="636" y="152" width="70" height="26" rx="6" fill="#171C26" stroke="#2B3548" stroke-width="1" /><text x="671.0" y="169" fill="#D1D5DB" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="600" text-anchor="middle">Docker</text>
+  <rect x="28" y="126" width="74" height="26" rx="6" fill="#1B222D" stroke="#313C4E" stroke-width="1" /><text x="65.0" y="143" fill="#E2E8F0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">FastAPI</text><rect x="110" y="126" width="67" height="26" rx="6" fill="#1B222D" stroke="#313C4E" stroke-width="1" /><text x="143.5" y="143" fill="#E2E8F0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Python</text><rect x="185" y="126" width="67" height="26" rx="6" fill="#1B222D" stroke="#313C4E" stroke-width="1" /><text x="218.5" y="143" fill="#E2E8F0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">SQLite</text><rect x="260" y="126" width="149" height="26" rx="6" fill="#1B222D" stroke="#313C4E" stroke-width="1" /><text x="334.5" y="143" fill="#E2E8F0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Google Sheets API</text><rect x="417" y="126" width="67" height="26" rx="6" fill="#1B222D" stroke="#313C4E" stroke-width="1" /><text x="450.5" y="143" fill="#E2E8F0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Docker</text>
 </svg>

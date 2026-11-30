@@ -1,108 +1,36 @@
 <div align="center">
-  <img src="./assets/repo-banner.svg" width="100%" alt="Motor 2º Turno — 5.571 Municípios & Exterior" />
-  <br/><br/>
-  <a href="https://github.com/AyuriSReis"><img src="https://img.shields.io/badge/PERFIL-AYURI%20REIS-10141B?style=for-the-badge&labelColor=DC2626" alt="Autor" /></a>&nbsp;
-  <a href="./servidor_remoto_2turno.py"><img src="https://img.shields.io/badge/SERVER-FASTAPI%20%2B%20UVICORN-10141B?style=for-the-badge&labelColor=171C26" alt="FastAPI" /></a>&nbsp;
-  <a href="./protocolo_2turno.py"><img src="https://img.shields.io/badge/WORKERS-THREADPOOL%2040X-10141B?style=for-the-badge&labelColor=171C26" alt="ThreadPool" /></a>&nbsp;
-  <a href="./publicador_sheets_2turno.py"><img src="https://img.shields.io/badge/SYNC-GOOGLE%20SHEETS%20%2B%20FLOURISH-10141B?style=for-the-badge&labelColor=171C26" alt="Sheets Sync" /></a>
+  <img src="./assets/repo-banner.svg" width="100%" alt="Apuração 2º Turno — Brasil e Exterior" />
 </div>
+
 <br/>
 
-Sistema de **Engenharia de Dados e Automação Editorial em Tempo Real** desenvolvido por **Ayuri Reis** para a cobertura do **2º Turno das Eleições Presidenciais e Estaduais de 2026** na **Central de Dados O POVO+**.
+Scripts usados no domingo do 2º turno de 2026 para coletar a votação presidencial nos **5.571 municípios brasileiros** e nas **cidades do exterior**, gerar recortes prontos de análise e atualizar automaticamente as planilhas do Google Sheets ligadas aos gráficos da redação no Flourish.
 
-O motor realiza a varredura concorrente dos **5.571 municípios brasileiros** e das **localidades de votação no exterior (diáspora)** diretamente na API oficial do TSE (Pleito `6258`), processa recortes analíticos automáticos e sincroniza em tempo real as planilhas do **Google Sheets** e os mapas coropléticos do **Flourish**, além de servir um painel de controle e mapa TopoJSON via **FastAPI**.
+## Como o fluxo funciona
 
----
+- **Coleta paralela (`coletor_presidente_municipios_2turno.py` e `coletor_presidente_exterior_2turno.py`):** baixa os arquivos da eleição `6258` no TSE usando *pool* de conexões (`40 workers`) e cruza os códigos eleitorais com os códigos IBGE de 7 dígitos (`dicionario_municipios_brasil.csv`) e com a lista de consulados/países (`dicionario_cidades_exterior.csv`).
+- **Recortes automáticos (`gerador_recortes_2turno.py`):** a partir da base consolidada, monta os CSVs em `recortes_gerados_2turno/` separados por regiões, estados, 27 capitais, mapa-múndi e tendência de voto.
+- **Sincronização com Google Sheets (`publicador_sheets_2turno.py` e `servidor_remoto_2turno.py`):** envia as tabelas atualizadas a cada ciclo de 60 segundos para a planilha da redação e mantém um servidor **FastAPI** + banco **SQLite** para acompanhamento remoto, além de um mapa em TopoJSON (`mapa_eleicoes_opovomais/`).
 
-## 🏗️ Arquitetura do Pipeline em Tempo Real
+## Principais arquivos
 
-```mermaid
-flowchart TD
-    subgraph TSE_API["API Oficial de Divulgação do TSE (Eleição 6258)"]
-        BR_MUN["5.571 Municípios Brasileiros (c0001 Presidente)"]
-        EXT["Cidades e Países do Exterior (ZZ)"]
-        GOV["Governadores no 2º Turno (UFs)"]
-    end
+- `protocolo_2turno.py` — Roda o ciclo completo no terminal (coleta + recortes + envio ao Sheets), com opção `--once` ou em loop contínuo.
+- `servidor_remoto_2turno.py` — Aplicação FastAPI preparada para rodar em container (`Dockerfile` / `Procfile`) e gerenciar os ciclos de apuração.
+- `gerador_recortes_2turno.py` — Gera as tabelas agregadas para gráficos e mapas.
+- `testar_limite_e_sanidade_api.py` — Script de teste pré-apuração para validar o formato dos JSONs e o tempo de resposta da API do TSE.
 
-    subgraph COLLECTORS["Camada de Coleta Concorrente (40 Workers + SQLite)"]
-        COL_MUN["coletor_presidente_municipios_2turno.py"]
-        COL_EXT["coletor_presidente_exterior_2turno.py"]
-        COL_API["coletor_api_2turno.py"]
-        DB[("SQLite (banco_apuracao.py / eleicoes_2turno.db)")]
-    end
-
-    subgraph ENGINE["Transformação & Recortes Analíticos (gerador_recortes_2turno.py)"]
-        R1["Recorte 5 Regiões & 27 UFs"]
-        R2["Recorte 27 Capitais (Comparativo 1º vs 2º Turno)"]
-        R3["Recorte Mapa-Múndi & Cidades do Exterior"]
-        R4["Tabelas de Tendência, Viradas e Margem (pp)"]
-    end
-
-    subgraph DELIVERY["Publicação & Visualização Automatizada"]
-        SHEETS["publicador_sheets_2turno.py (Google Sheets API Sync)"]
-        FLOURISH["Mapas & Gráficos Ao Vivo (Flourish)"]
-        WEB["servidor_remoto_2turno.py (FastAPI + Mapa TopoJSON)"]
-    end
-
-    BR_MUN --> COL_MUN
-    EXT --> COL_EXT
-    GOV --> COL_API
-    COL_MUN --> DB
-    COL_EXT --> DB
-    COL_API --> DB
-    DB --> R1 & R2 & R3 & R4
-    R1 & R2 & R3 & R4 --> SHEETS --> FLOURISH
-    DB --> WEB
-```
-
----
-
-## ⚙️ Principais Módulos & Funcionalidades
-
-| Arquivo / Diretório | Descrição Técnica |
-| :--- | :--- |
-| [`servidor_remoto_2turno.py`](./servidor_remoto_2turno.py) | Servidor **FastAPI + Uvicorn** para orquestração remota na nuvem (`Dockerfile` / `Procfile`), monitoramento de ciclos de apuração, persistência em SQLite e sincronização com Google Sheets via Service Account. |
-| [`protocolo_2turno.py`](./protocolo_2turno.py) | Orquestrador CLI de ciclo contínuo (`--once`, `--intervalo 60`, `--workers 40`) que coordena a coleta dos 5.571 municípios e a publicação imediata. |
-| [`coletor_presidente_municipios_2turno.py`](./coletor_presidente_municipios_2turno.py) | Extrator multithread de alta velocidade para consolidação municipal com cruzamento automático de códigos TSE $\leftrightarrow$ IBGE 7 dígitos ([`dicionario_municipios_brasil.csv`](./dicionario_municipios_brasil.csv)). |
-| [`coletor_presidente_exterior_2turno.py`](./coletor_presidente_exterior_2turno.py) | Extrator dedicado à votação no exterior (`ZZ`), geocodificando países e consulados via [`dicionario_cidades_exterior.csv`](./dicionario_cidades_exterior.csv). |
-| [`gerador_recortes_2turno.py`](./gerador_recortes_2turno.py) | Motor analítico em `pandas` que gera instantaneamente os **6 recortes editoriais** em [`recortes_gerados_2turno/`](./recortes_gerados_2turno/) (Regiões, Estados, 27 Capitais, Mapa-Múndi, Tendência de Voto e Histórico). |
-| [`publicador_sheets_2turno.py`](./publicador_sheets_2turno.py) | Conector resiliente de atualização em lote das abas do Google Sheets que alimentam os gráficos ao vivo da redação. |
-| [`mapa_eleicoes_opovomais/`](./mapa_eleicoes_opovomais/) | Visualizador cartográfico web em **TopoJSON** (`municipios_brasil_topo.json` + `index.html`) com os resultados consolidados em tempo real. |
-| [`testar_limite_e_sanidade_api.py`](./testar_limite_e_sanidade_api.py) | Suíte de validação de carga, *rate limit* e integridade de schema dos JSONs do TSE antes da abertura das urnas. |
-
----
-
-## 🚀 Como Executar
-
-### 1. Instalar dependências
+## Como executar
 
 ```bash
 pip install -r requirements.txt
-```
 
-### 2. Executar um ciclo completo de apuração municipal (5.571 cidades)
-
-```bash
+# Rodar uma varredura única dos municípios
 python protocolo_2turno.py --once --workers 40
-```
 
-### 3. Gerar todos os recortes analíticos a partir da base coletada
-
-```bash
+# Gerar os CSVs de recortes a partir dos dados baixados
 python gerador_recortes_2turno.py
-```
-
-### 4. Subir o Servidor FastAPI de Orquestração & Painel
-
-```bash
-python servidor_remoto_2turno.py
 ```
 
 ---
 
-## 📬 Autor
-
-**Ayuri Reis** — Cientista de Dados & Jornalista de Dados  
-- **Portfólio:** [ayurisreis.github.io/portfolio](https://ayurisreis.github.io/portfolio/)  
-- **Repositório de Microdados Eleitorais:** [github.com/AyuriSReis/eleicoes-2026-repo](https://github.com/AyuriSReis/eleicoes-2026-repo)  
-- **LinkedIn:** [linkedin.com/in/ayuri-reis-026317345](https://www.linkedin.com/in/ayuri-reis-026317345/)
+**Ayuri Reis** — [Portfólio](https://ayurisreis.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/ayuri-reis-026317345/)

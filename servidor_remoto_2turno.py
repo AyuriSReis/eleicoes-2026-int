@@ -29,9 +29,7 @@ if sys.platform == "win32":
 # ==========================================
 # DIRETÓRIOS E CONSTANTES
 # ==========================================
-BASE_DIR = r"c:\Users\RED.AyuriReis\Downloads\Apurador_real"
-if not os.path.exists(BASE_DIR):
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DIC_EXTERIOR_PATH = os.path.join(BASE_DIR, "dicionario_cidades_exterior.csv")
 DIC_MUNICIPIOS_PATH = os.path.join(BASE_DIR, "dicionario_municipios_brasil.csv")

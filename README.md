@@ -1,10 +1,12 @@
-# 🌎 Motor de Apuração & Publicação Automatizada 2º Turno (5.571 Municípios + Exterior)
-
-[![Autor](https://img.shields.io/badge/Autor-Ayuri%20Reis-111111?style=for-the-badge&logo=github)](https://github.com/AyuriSReis)
-[![FastAPI + Uvicorn](https://img.shields.io/badge/Server-FastAPI%20%2B%20Uvicorn-009688?style=for-the-badge&logo=fastapi&logoColor=white)](./servidor_remoto_2turno.py)
-[![Python Concurrency](https://img.shields.io/badge/Concorr%C3%AAncia-ThreadPool%20(40%20Workers)-3776AB?style=for-the-badge&logo=python&logoColor=white)](./protocolo_2turno.py)
-[![Google Sheets + Flourish](https://img.shields.io/badge/Automations-Google%20Sheets%20%2B%20Flourish-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)](./publicador_sheets_2turno.py)
-[![Docker](https://img.shields.io/badge/Deploy-Docker%20%2B%20Procfile-2496ED?style=for-the-badge&logo=docker&logoColor=white)](./Dockerfile)
+<div align="center">
+  <img src="./assets/repo-banner.svg" width="100%" alt="Motor 2º Turno — 5.571 Municípios & Exterior" />
+  <br/><br/>
+  <a href="https://github.com/AyuriSReis"><img src="https://img.shields.io/badge/PERFIL-AYURI%20REIS-10141B?style=for-the-badge&labelColor=DC2626" alt="Autor" /></a>&nbsp;
+  <a href="./servidor_remoto_2turno.py"><img src="https://img.shields.io/badge/SERVER-FASTAPI%20%2B%20UVICORN-10141B?style=for-the-badge&labelColor=171C26" alt="FastAPI" /></a>&nbsp;
+  <a href="./protocolo_2turno.py"><img src="https://img.shields.io/badge/WORKERS-THREADPOOL%2040X-10141B?style=for-the-badge&labelColor=171C26" alt="ThreadPool" /></a>&nbsp;
+  <a href="./publicador_sheets_2turno.py"><img src="https://img.shields.io/badge/SYNC-GOOGLE%20SHEETS%20%2B%20FLOURISH-10141B?style=for-the-badge&labelColor=171C26" alt="Sheets Sync" /></a>
+</div>
+<br/>
 
 Sistema de **Engenharia de Dados e Automação Editorial em Tempo Real** desenvolvido por **Ayuri Reis** para a cobertura do **2º Turno das Eleições Presidenciais e Estaduais de 2026** na **Central de Dados O POVO+**.
 
